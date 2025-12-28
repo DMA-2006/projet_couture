@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environnement virtuel
+venv/
+env/
+.flask/
+
+# Flask
+instance/
+*.sqlite3
+
+# Secrets
+.env
+
+# IDE
+.vscode/
+.idea/

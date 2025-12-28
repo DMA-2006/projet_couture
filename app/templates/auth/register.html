@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+    <form method="POST" autocomplete="off">
+      <label for="nom">Nom</label>
+      <input type="text" name="nom" placeholder="Nom" required>
+      <label for="email">Email</label>
+      <input type="email" name="email" placeholder="Email" required>
+      <label for="adress">adress</label>
+      <input type="text" name="adress" placeholder="adress">
+      <label for="phone">Numeron de Télephone</label>
+      <input type="text" name="phone" placeholder="+22500000000">
+      <label for="mdp">Mot de passe</label>
+      <input type="password" name="mdp" placeholder="mot de passe">
+      <select name="role">
+        <option value="role">Rôle</option>
+        <option value="client">Client</option>
+        <option value="couturier">Couturier</option>
+      </select>
+    
+      <button type="submit">S'inscrire</button>
+    </form>
+    <a href="{{url_for('auth.login')}}"></a>
+
+
+
+
+{% endblock %}

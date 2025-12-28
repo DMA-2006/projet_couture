@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<h2>Connexion</h2>
+
+<form method="POST" autocomplete="off">
+  <label for="email">Email</label>
+  <input type="email" name="email" placeholder="Email"><br><br>
+  <label for="mdp">Mot de passe</p></label>
+  <input type="password" name="mdp" placeholder="Mot de passe">
+  <button type="submit">Connexion</button>
+  
+</form>
+<a href="{{url_for('auth.register')}}">Inscription</a>
+{% endblock %}

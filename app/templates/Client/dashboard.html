@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<h2>Bienvenue {{ user.nom }} 😊👌 sur la Page Client</h2>
+
+<a href="{{ url_for('auth.logout') }}">Se déconnecter</a>
+
+{% endblock %}

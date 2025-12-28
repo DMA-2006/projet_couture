@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<main>
+    <section id="container">
+        <h1>Bienvenue à DigitalCouture</h1>
+       <div class="paragraphe">
+         <p>Chez nous on confectionne les habits dans le temps avec justesse</p>
+        <p>et de surplus on respect les clients vous avez fait </p>
+        <p>le bon choix vous n allez pas regretter</p>
+       </div>
+       <a href="{{url_for('auth.login')}}" class="login-lien">Connexion</a>
+      <div class="icon-content">
+          <div class="icon">
+            <div class="icon1">
+                <ion-icon name="alarm-sharp"></ion-icon>
+            </div>
+             <div class="icon1"><ion-icon name="people-sharp"></ion-icon></div>
+        </div>
+        <div class="icon">
+            <div class="icon1"><ion-icon name="trending-up-sharp"></ion-icon></div>
+             <div class="icon1"><ion-icon name="flash-sharp"></ion-icon></div>
+        </div>
+      </div>
+    </section>
+
+
+</main>
+
+
+
+{% endblock %}
