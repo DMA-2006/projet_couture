@@ -1,9 +1,91 @@
 {% extends "base.html" %}
-
-
+ {% block bootstrap %}
+   <link rel="stylesheet" href="{{url_for('static',filename='css/dashboardclient.css')}}">
+{% endblock %}
+ 
 {% block content %}
-<h2>Bienvenue {{ user.nom }} 😊👌 sur la Page Client</h2>
+ 
+<h1 class="title">Nos modèles</h1>
 
-<a href="{{ url_for('auth.logout') }}">Se déconnecter</a>
+{% if modeles %}
+<div class="models-container">
+    {% for modele in modeles %}
+        <div class="model-card">
+            <!-- IMAGE -->
+             <div class="model-image">
+                <img 
+                    src="{{ modele.image_url }}"
+                    alt="{{ modele.nom }}"
+                    onclick="openLightbox(this)"
+                    class="model-img"
+                >
+            </div>
 
+            <!-- INFO -->
+            <h3 class="model-name">{{ modele.nom }}</h3>
+            <p class="model-desc">{{ modele.description }}</p>
+            <p class="model-price"><strong>Prix :</strong> {{ modele.prix }} FCFA</p>
+
+            <!-- AJOUT AU PANIER -->
+            <a href="{{ url_for('client.add_to_cart', modele_id=modele.id) }}" class="add-cart">
+                <ion-icon name="add-circle"></ion-icon> Ajouter au panier
+            </a>
+        </div>
+    {% endfor %}
+</div>
+    {% if pagination.pages > 1 %}
+<div class="pagination-container">
+    <ul class="pagination">
+
+        <!-- PAGE PRÉCÉDENTE -->
+        <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+            <a href="{{ url_for('client.client_home', page=pagination.prev_num) }}"
+               class="page-link">
+               &laquo;
+            </a>
+        </li>
+
+        <!-- NUMÉROS -->
+        {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if page_num %}
+                <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+                    <a href="{{ url_for('client.client_home', page=page_num) }}"
+                       class="page-link">
+                        {{ page_num }}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item dots">…</li>
+            {% endif %}
+        {% endfor %}
+
+        <!-- PAGE SUIVANTE -->
+        <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+            <a href="{{ url_for('client.client_home', page=pagination.next_num) }}"
+               class="page-link">
+               &raquo;
+            </a>
+        </li>
+
+    </ul>
+</div>
+{% endif %}
+
+
+    <div class="lightbox" id="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img">
+    </div>
+
+<div class="links">
+    <a href="{{ url_for('client.client_cart') }}" class="btn-link">Voir la commande</a>
+    <a href="{{ url_for('client.client_orders') }}" class="btn-link">Voir la confirmation</a>
+</div>
+
+{% else %}
+<p class="paragraphe">Aucun modèle disponible pour le moment.</p>
+{% endif %}
+{% block js %}
+<script src="{{url_for('static',filename='js/dashbclt.js')}}"></script>
+{% endblock %}
 {% endblock %}

@@ -29,8 +29,18 @@ def create_app(class_config=Config):
     
     from .auth import auth
     from  .routes import bp
+    from app.Admin import admin
+    from app.clients import client
+    from app.couturier import couturier
     app.register_blueprint(auth)
     app.register_blueprint(bp)
-
+    app.register_blueprint(admin)
+    app.register_blueprint(client)
+    app.register_blueprint(couturier)
+    with app.app_context():
+        from app.Admin.service import create_admin
+        create_admin()
+   
+   
     return app 
 

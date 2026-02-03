@@ -2,26 +2,42 @@
 
 
 {% block content %}
-
-    <form method="POST" autocomplete="off">
-      <label for="nom">Nom</label>
+  <section class="register">
+    <h1>Crée ton <span>compte</span> </h1>
+    <form method="POST" autocomplete="off" class="registe">
+      <div class="input-box"> 
       <input type="text" name="nom" placeholder="Nom" required>
-      <label for="email">Email</label>
+      <ion-icon name="person-sharp"></ion-icon>
+        </div>
+        <div class="input-box">
       <input type="email" name="email" placeholder="Email" required>
-      <label for="adress">adress</label>
+      <ion-icon name="mail-sharp"></ion-icon>
+    </div>
+    <div class="input-box">
       <input type="text" name="adress" placeholder="adress">
-      <label for="phone">Numeron de Télephone</label>
+      <ion-icon name="location-sharp"></ion-icon>
+      </div>
+
+       <div class="input-box">
       <input type="text" name="phone" placeholder="+22500000000">
-      <label for="mdp">Mot de passe</label>
+      <ion-icon name="call-sharp"></ion-icon>
+      </div>
+      <div class="input-box">
       <input type="password" name="mdp" placeholder="mot de passe">
-      <select name="role">
+      <ion-icon name="lock-closed-sharp"></ion-icon>
+      </div>
+     <div class="select-box">
+       <select name="role">
         <option value="role">Rôle</option>
         <option value="client">Client</option>
         <option value="couturier">Couturier</option>
       </select>
+     </div>
     
       <button type="submit">S'inscrire</button>
     </form>
+    
+      </section>
     <a href="{{url_for('auth.login')}}"></a>
 
 

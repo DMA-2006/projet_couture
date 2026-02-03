@@ -1,0 +1,322 @@
+/* RESET DE BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f6fa;
+    padding: 30px;
+    color: #333;
+}
+
+/* TITRE */
+h2 {
+    margin-bottom: 25px;
+    text-align: center;
+    color: #2c3e50;
+    animation: fadeDown 0.6s ease;
+}
+
+/* CARTE COMMANDE */
+.commande-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 0.5s ease;
+}
+
+/* HOVER CARTE */
+.commande-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* TEXTE */
+.commande-card p {
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.commande-card b {
+    color: #000;
+}
+
+/* FORMULAIRE */
+.assign-form {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* SELECT */
+.assign-form select {
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid #ff0000;
+    min-width: 220px;
+    font-size: 14px;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.assign-form select:focus {
+    outline: none;
+    border-color: #8c1b17;
+    box-shadow: 0 0 0 3px rgba(204, 46, 46, 0.2);
+}
+
+/* BOUTON */
+.assign-form button {
+    background-color: #ff131355;
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* HOVER / ACTIVE BOUTON */
+.assign-form button:hover {
+    background-color: #aa1c1cc2 ;
+    transform: translateY(-1px);
+}
+
+.assign-form button:active {
+    transform: scale(0.97);
+}
+
+/* MESSAGE VIDE */
+.no-commandes {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-style: italic;
+    animation: fadeUp 0.5s ease;
+}
+
+/* LIEN DASHBOARD */
+.dashboard-link {
+    display: inline-block;
+    margin-top: 30px;
+    text-decoration: none;
+    color: #900a0a;
+    font-weight: 600;
+    transition:  0.6s ease-out;
+}
+
+.dashboard-link:hover {
+    transform: scale(1.12);
+    
+}
+/* ============================= */
+/*        FLASH CONTAINER        */
+/* ============================= */
+.flash-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 380px;
+}
+
+/* ============================= */
+/*        FLASH MESSAGE          */
+/* ============================= */
+.flash-message {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    animation: slideFadeIn 0.5s ease forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Barre latérale couleur */
+.flash-message::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 6px;
+    border-radius: 6px 0 0 6px;
+}
+
+/* ============================= */
+/*          ICONE                */
+/* ============================= */
+.flash-icon {
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+}
+
+/* ============================= */
+/*          TEXTE                */
+/* ============================= */
+.flash-text {
+    flex: 1;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #1f2937;
+    line-height: 1.4;
+}
+
+/* ============================= */
+/*        BOUTON CLOSE           */
+/* ============================= */
+.flash-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #64748b;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.flash-close:hover {
+    color: #0f172a;
+    transform: scale(1.15);
+}
+
+/* ============================= */
+/*        TYPES DE FLASH         */
+/* ============================= */
+.flash-success::before {
+    background: linear-gradient(180deg, #22c55e, #16a34a);
+}
+
+.flash-success .flash-icon {
+    color: #16a34a;
+}
+
+.flash-danger::before,
+.flash-error::before {
+    background: linear-gradient(180deg, #ef4444, #b91c1c);
+}
+
+.flash-danger .flash-icon,
+.flash-error .flash-icon {
+    color: #dc2626;
+}
+
+.flash-warning::before {
+    background: linear-gradient(180deg, #f59e0b, #d97706);
+}
+
+.flash-warning .flash-icon {
+    color: #d97706;
+}
+
+.flash-info::before {
+    background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+}
+
+.flash-info .flash-icon {
+    color: #2563eb;
+}
+
+/* ============================= */
+/*        ANIMATIONS             */
+/* ============================= */
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================= */
+/*        RESPONSIVE             */
+/* ============================= */
+@media (max-width: 600px) {
+    .flash-container {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        top: 15px;
+        width: calc(100% - 30px);
+        max-width: none;
+    }
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================= */
+/*        RESPONSIVE         */
+/* ========================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    .commande-card {
+        padding: 18px;
+    }
+
+    .assign-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .assign-form select,
+    .assign-form button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .commande-card p {
+        font-size: 14px;
+    }
+}

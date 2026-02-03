@@ -3,61 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-   <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
-   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <title>DigitalCouture - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    {% block bootstrap %}
+    {% endblock %}
 </head>
 
 <body>
-  <header>
-    <nav>
-        <div class="logo-container">
-            <div class="logo"><ion-icon name="cut-outline"></ion-icon></div>
-            <h1>Digital<span>Couture</span></h1>
-        </div>
-        <ul>
-            {% if current_user.nom %}
-                {% if current_user.role== couturier %}
-                     <li><a href="">Tableau de bord</a></li>
-                    <li><a href="">Catalogue</a></li>
-                    <li><a href="">Commandes</a></li>
-                    <li><a href="">Client</a></li>
-                    <li><a href="">messagerie</a></li>
-                    <li><a href="">Profile</a></li>
-                {%else%}
-                     <li><a href="">Acueille</a></li>
-                    <li><a href="">Mes Commandes</a></li>
-                    <li><a href="">Messagerie</a></li>
-                    <li><a href="">Couturier</a></li>
-                    <li><a href="">Profile</a></li>
-                   
-                {% endif %}  
-
-           
-            <li> <a href="{{ url_for('auth.logout') }}">Se déconnecter</a></li>
-            {% else %}
-            <li class="login-lien"><a href="{{url_for('auth.login')}}" >Connexion</a></li>
-            <li class="login-lien"><a href="{{url_for('auth.register')}}"  >Inscription</a></li>
-            {% endif %}
-        </ul>
-    </nav>
-  </header>
+    <header class="main-header">
+        <nav class="main-nav">
+            <div class="logo-container">
+                <div class="logo-icon"><ion-icon name="cut-outline"></ion-icon></div>
+                <h1 class="logo-text">Digital<span class="logo-highlight">Couture</span></h1>
+            </div>
+           <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                {% if current_user.is_authenticated %}
+                    {% if current_user.role == 'couturier' %}
+                        <li class="nav-item"><a href="{{ url_for('couturier.dashboardcouturier') }}" class="nav-link">Tableau de bord</a></li>
+                        <li class="nav-item"><a href="{{ url_for('couturier.mon_catalogue') }}" class="nav-link">Modèle</a></li>
+                        <li class="nav-item"><a href="{{url_for('couturier.commande_couturier')}}" class="nav-link">Commandes</a></li>
+                    {% else %}
+                        <li class="nav-item"><a href="{{ url_for('client.client_home') }}" class="nav-link">Accueil</a></li>
+                        <li class="nav-item"><a href="{{ url_for('client.client_cart') }}" class="nav-link cart-link">
+                            <ion-icon name="cart-outline"></ion-icon> Panier
+                        </a></li>
+                          <li class="nav-item"><a href="{{ url_for('client.client_orders') }}" class="nav-link">Mes Commandes</a></li>
+                    {% endif %}
+                    <li class="nav-item logout-item"><a href="{{ url_for('auth.logout') }}" class="nav-link logout-link">
+                        <ion-icon name="log-out-outline"></ion-icon> Se déconnecter
+                    </a></li>
+                {% else %}
+                    <li class="nav-item login-item">
+                        <a href="{{ url_for('auth.login') }}" class="nav-link login-link">Connexion</a>
+                    </li>
+                    <li class="nav-item register-item">
+                        <a href="{{ url_for('auth.register') }}" class="nav-link register-link">Inscription</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
  
-    
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            <div class="flash-icon">
+                                {% if category == 'success' %}
+                                    <ion-icon name="checkmark-circle-outline"></ion-icon>
+                                {% elif category == 'error' or category == 'danger' %}
+                                    <ion-icon name="alert-circle-outline"></ion-icon>
+                                {% elif category == 'warning' %}
+                                    <ion-icon name="warning-outline"></ion-icon>
+                                {% else %}
+                                    <ion-icon name="information-circle-outline"></ion-icon>
+                                {% endif %}
+                            </div>
+                            <div class="flash-text">{{ message }}</div>
+                            <button class="flash-close" onclick="this.parentElement.style.display='none'">
+                                <ion-icon name="close-outline"></ion-icon>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
 
-
-
-
-
-
+     
+    </main>
 
 
 
 
     
 {% block content %}
-{% endblock %}  
+{% endblock %} 
+{% block js %}
+{% endblock %} 
+<script src="{{url_for('static',filename='js/script.js')}}"></script>
 </body>
 </html>
   

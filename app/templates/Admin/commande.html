@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Commandes en attente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_commandes.css') }}">
+</head>
+<body>
+
+<h2>Commandes en attente d'assignation</h2>
+
+{% for cmd in commandes %}
+<div class="commande-card">
+    <p><b>Commande #{{ cmd.id }}</b></p>
+    <p>Client : {{ cmd.client.user.nom }}</p>
+    <p>Prix : {{ cmd.total_price }} FCFA</p>
+
+    <form method="POST"
+          action="{{ url_for('admin.assigner_couturier', commande_id=cmd.id) }}"
+          class="assign-form">
+
+        <select name="couturier_id" required>
+            <option value="">-- Choisir un couturier --</option>
+            {% for c in couturiers %}
+                <option value="{{ c.id }}">{{ c.user.nom }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Assigner</button>
+    </form>
+</div>
+
+{% else %}
+<p class="no-commandes">Aucune commande en attente.</p>
+{% endfor %}
+
+<a href="{{ url_for('admin.dashboard') }}" class="dashboard-link">
+    ← Retour au tableau de bord
+</a>
+
+
+ <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            <div class="flash-icon">
+                                {% if category == 'success' %}
+                                    <ion-icon name="checkmark-circle-outline"></ion-icon>
+                                {% elif category == 'error' or category == 'danger' %}
+                                    <ion-icon name="alert-circle-outline"></ion-icon>
+                                {% elif category == 'warning' %}
+                                    <ion-icon name="warning-outline"></ion-icon>
+                                {% else %}
+                                    <ion-icon name="information-circle-outline"></ion-icon>
+                                {% endif %}
+                            </div>
+                            <div class="flash-text">{{ message }}</div>
+                            <button class="flash-close" onclick="this.parentElement.style.display='none'">
+                                <ion-icon name="close-outline"></ion-icon>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+     
+    </main>
+
+</body>
+</html>

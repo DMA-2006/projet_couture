@@ -1,9 +1,36 @@
 {% extends "base.html" %}
-
+{% block bootstrap %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/dashboardcouturier.css')}}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
 
 {% block content %}
-<h2>Bienvenue {{ user.nomuser }} 😊👌 le platforme Couturier</h2>
+<h1>Bienvenue {{ current_user.nom }}</h1>
 
-<a href="{{ url_for('auth.logout') }}">Se déconnecter</a>
+<div class="stats-container">
+    <!-- Commandes totales -->
+    <div class="stats-card">
+        <i class="fas fa-shopping-cart one"></i>
+        <div class="stat-info">
+            <h2>Commandes totales</h2>
+            <p>{{ total_commande }}</p>
+        </div>
+    </div>
 
+    <!-- Chiffre d'affaire -->
+    <div class="stats-card">
+        <i class="fas fa-money-bill-wave two"></i>
+        <div class="stat-info">
+            <h2>Chiffre d'affaires</h2>
+            <p>{{ total_montant }} FCFA</p>
+        </div>
+    </div>
+</div>
+
+<div id="chart-container" data-url="{{ url_for('couturier.stats_prix_par_commande') }}">
+    <canvas id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{url_for('static',filename='js/chart2.js')}}"></script>
 {% endblock %}

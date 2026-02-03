@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+
+
+{% block content %}
+<h1 class="title">Ajouter un nouveau modèle</h1>
+
+<form method="POST" class="form-container">
+    <!-- Nom -->
+    <label for="nom" class="form-label">Nom :</label>
+    <input type="text" name="nom" class="form-input" required>
+
+    <!-- Description -->
+    <label for="description" class="form-label">Description :</label>
+    <textarea name="description" class="form-textarea" required></textarea>
+
+    <!-- Prix -->
+    <label for="prix" class="form-label">Prix :</label>
+    <input type="number" name="prix" class="form-input" step="0.01" required>
+
+    <!-- Image -->
+    <label for="image_url" class="form-label">Lien de l'image  :</label>
+    <input type="url" name="image_url" class="form-input" required>
+
+
+    <!-- Bouton -->
+    <button type="submit" class="form-button">Ajouter</button>
+</form>
+{% endblock %}

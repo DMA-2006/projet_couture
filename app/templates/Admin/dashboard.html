@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/admin.css')}}">
+     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+        <div class="logo">
+            <ion-icon name="person-sharp"></ion-icon>
+        </div>
+        <ul>
+            <li><a href="{{url_for('admin.dashboard')}}">Tableau de bord</a></li>
+            <li><a href="{{url_for('admin.user')}}">Utilisateurs</a></li>
+            <li><a href="{{url_for('admin.commandes_en_attente')}}">Commande</a></li>
+            <li><a href="{{url_for('auth.logout')}}">Deconnexion</a></li>
+        </ul>
+    </nav>
+  </header>
+
+  <div class="content">
+    <h1>Tableau de bord <span>Administrateur</span></h1>
+<div class="icon-content">
+      <div class="icon-box">
+   <ion-icon name="cut" class="I2"></ion-icon>
+   <h1>Couturier en ligne Par jour</h1>
+   <p>{{ total_couturier_en_ligne}} En ligne </p>
+   </div>
+<div class="icon-box">
+    <ion-icon name="person-add" class="I3"></ion-icon>
+   <h1>total Client</h1>
+   <p>{{total_client}}</p>
+   </div>
+   </div>
+
+<div id="chart-container" data-url="{{ url_for('admin.couturier_online_chart') }}" >
+    <canvas id="myChart"></canvas>
+</div>
+  </div>
+ 
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{url_for('static',filename='js/chart.js')}}"></script>
+</body>
+</html>
+

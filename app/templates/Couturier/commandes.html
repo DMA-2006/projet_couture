@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block bootstrap %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/commandecouture.css')}}">
+{% endblock %}
+{% block content %}
+<h2 class="orders-title">Mes commandes assignées</h2>
+
+{% if commandes %}
+<div class="orders-container">
+
+    {% for cmd in commandes %}
+    <div class="order-card">
+
+        <!-- 📸 IMAGE DU MODELE -->
+        <div class="order-image">
+            {% if cmd.items and cmd.items[0].modele and cmd.items[0].modele.image_url %}
+                <img src="{{ url_for('static', filename='images/' ~ cmd.items[0].modele.image_url) }}"
+                     alt="{{ cmd.items[0].modele.nom }}"
+                     class="order-img">
+            {% else %}
+                <img src="{{ url_for('static', filename='img/no-image.png') }}"
+                     alt="Aucune image"
+                     class="order-img">
+            {% endif %}
+        </div>
+
+        <!-- ℹ️ INFOS COMMANDE -->
+        <div class="order-info">
+
+            <h3 class="order-name">
+                {{ cmd.items[0].modele.nom if cmd.items else "Commande" }}
+                <span class="order-id">#{{ cmd.id }}</span>
+            </h3>
+
+            <div class="order-details">
+
+                <p>
+                    <strong>Client :</strong>
+                    {{ cmd.client.user.nom }}
+                </p>
+
+                <p>
+                    <strong>Téléphone :</strong>
+                    <a href="tel:{{ cmd.client.user.phone }}", style="text-decoration: none; color: black;">
+                        {{ cmd.client.user.phone }}
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Prix :</strong>
+                    {{ cmd.total_price }} FCFA
+                </p>
+
+                <p>
+                    <strong>Date :</strong>
+                    {{ cmd.created_at.strftime('%d/%m/%Y') }}
+                </p>
+
+                <p>
+                    <strong>Statut :</strong>
+                    <span class="status status-{{ cmd.status }}">
+                        {{ cmd.status }}
+                    </span>
+                </p>
+
+            </div>
+
+            <!-- 🔘 ACTIONS -->
+            
+      <div class="order-actions">
+    {% if cmd.status == "en_cours" %}
+        <form action="{{ url_for('couturier.accepter_commande', id=cmd.id) }}" method="POST">
+            <button class="btn btn-success">Accepter</button>
+        </form>
+        <form action="{{ url_for('couturier.refuser_commande', id=cmd.id) }}" method="POST"
+              onsubmit="return confirm('Refuser cette commande ?');">
+            <button class="btn btn-danger">Refuser</button>
+        </form>
+
+    {% elif cmd.status == "acceptee" %}
+        <form method="POST" action="{{ url_for('couturier.terminer_commande', id=cmd.id) }}">
+            <button class="btn btn-primary">Marquer comme terminée</button>
+        </form>
+
+    {% elif cmd.status == "terminee" %}
+        <span class="badge badge-success">Commande terminée</span>
+    {% endif %}
+</div>
+
+
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+<div class="pagination">
+    {% if commandes.has_prev %}
+        <a href="{{ url_for('couturier.commande_couturier', page=commandes.prev_num) }}" class="page-btn">« Précédent</a>
+    {% else %}
+        <span class="page-btn disabled">« Précédent</span>
+    {% endif %}
+
+    {% for p in range(1, commandes.pages + 1) %}
+        {% if p == commandes.page %}
+            <span class="page-btn current">{{ p }}</span>
+        {% else %}
+            <a href="{{ url_for('couturier.commande_couturier', page=p) }}" class="page-btn">{{ p }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if commandes.has_next %}
+        <a href="{{ url_for('couturier.commande_couturier', page=commandes.next_num) }}" class="page-btn">Suivant »</a>
+    {% else %}
+        <span class="page-btn disabled">Suivant »</span>
+    {% endif %}
+</div>
+{% else %}
+<div class="no-orders">
+    <p>Aucune commande assignée pour le moment.</p>
+</div>
+{% endif %}
+
+
+{% endblock %}

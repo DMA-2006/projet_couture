@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+    {% block bootstrap %}
+      <link rel="stylesheet" href="{{url_for('static',filename='css/pannier.css')}}">
+{% endblock %}
+{% block content %}
+
+<h1 class="title">Mon panier</h1>
+
+{% if modeles %}
+    <div class="cart-container">
+        {% for modele in modeles %}
+            <div class="cart-item">
+
+                <div class="cart-image">
+                    <img src="{{ url_for('static', filename='images/' ~ modele.image_url) }}"
+                         alt="{{ modele.nom }}">
+                </div>
+
+                <div class="cart-info">
+                    <h3 class="cart-name">{{ modele.nom }}</h3>
+                    <p class="cart-desc">{{ modele.description }}</p>
+                    <p class="cart-price"><strong>Prix :</strong> {{ modele.prix }} FCFA</p>
+
+                    <!-- SUPPRIMER -->
+                    <a href="{{ url_for('client.remove_from_cart', modele_id=modele.id) }}"
+                       class="btn-remove">
+                         Retirer
+                    </a>
+                </div>
+
+            </div>
+        {% endfor %}
+    </div>
+
+    <hr class="cart-divider">
+
+    <h2 class="cart-total">Total : {{ total }} FCFA</h2>
+
+    <form action="{{ url_for('client.confirm_order') }}" method="POST" class="cart-form">
+        <button type="submit" class="btn-validate">Valider la commande</button>
+    </form>
+
+{% else %}
+    <p class="empty-cart">Votre panier est vide</p>
+    <a href="{{ url_for('client.client_home') }}" class="btn-link">Passez une commande</a>
+{% endif %}
+
+{% endblock %}

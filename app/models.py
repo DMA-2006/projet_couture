@@ -17,6 +17,10 @@ class User(UserMixin, db.Model):
     latitude=db.Column(db.Float,nullable=True, default=0.0)
     longitude=db.Column(db.Float,nullable=True, default=0.0)
     created_at= db.Column(db.DateTime,default=datetime.utcnow,nullable=False)
+    is_online = db.Column(db.Boolean, default=False)
+    last_seen = db.Column(db.DateTime)
+
+    
 
 
     def set_password(self,password):
@@ -31,7 +35,7 @@ class User(UserMixin, db.Model):
 class Couturier(db.Model):
    
     id= db.Column(db.Integer, primary_key=True)
-    user_id=db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False )
+    user_id=db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False,unique=True )
     bio=db.Column(db.Text, nullable=False)
     experience_years= db.Column(db.Integer, nullable=False)
     speciality= db.Column(db.String(200), nullable=False)
@@ -41,30 +45,33 @@ class Couturier(db.Model):
     services = db.relationship("Service", backref="couturier")
     portfolio_items = db.relationship("Portfolio", backref="couturier")
     analytics = db.relationship("AnalyticsCache", backref="couturier", uselist=False)
+    user = db.relationship('User')   
 
 class Client(db.Model):
     id=db.Column(db.Integer,primary_key=True)
-    user_id=db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    user_id=db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False,unique=True)
 
     commande = db.relationship("Commande", backref="client")
     measures = db.relationship("Measures", backref="client")
-
+    user = db.relationship('User')
 
 class Commande(db.Model) :
     id= db.Column(db.Integer, primary_key=True)
     client_id=db.Column(db.Integer, db.ForeignKey('client.id'), nullable=False)
-    couturier_id=db.Column(db.Integer, db.ForeignKey('couturier.id'), nullable=False)
-    service_id=db.Column(db.Integer, db.ForeignKey('service.id'), nullable=False)
-    status=db.Column(db.String(200), nullable=False)
+    couturier_id=db.Column(db.Integer, db.ForeignKey('couturier.id'), nullable=True)
+    service_id=db.Column(db.Integer, db.ForeignKey('service.id'), nullable=True)
+    status=db.Column(db.String(200), nullable=False, default="en_attente")
     total_price=db.Column(db.Float, nullable=False)
-    instructions= db.Column(db.Text, nullable=False)
+    instructions= db.Column(db.Text, nullable=True)
     created_at=db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     updated_at= db.Column(db.DateTime, default=datetime.utcnow,onupdate=datetime.utcnow, nullable=False)
-
-
+    user_id = db.Column(db.Integer,db.ForeignKey('users.id'),nullable=False )
+    
+    couturier = db.relationship("Couturier", backref="commandes")
     service = db.relationship("Service",backref="commande")
     reviews = db.relationship("Reviews", backref="commande", uselist=False)
     measures = db.relationship("Measures", backref="commande")
+    user = db.relationship('User', backref=db.backref('Commande', lazy=True))
 
 class Measures(db.Model):
     id=db.Column(db.Integer, primary_key=True)
@@ -123,3 +130,45 @@ class Reviews(db.Model):
     comment= db.Column(db.Text, nullable=False)
     created_at= db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     commande_id = db.Column(db.Integer,db.ForeignKey("commande.id"),nullable=False )
+
+class UserOnlineLog(db.Model):
+    __tablename__ = "online_log"
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    role = db.Column(db.String(100), nullable=False)
+    connected_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    user = db.relationship("User", backref="online_logs")
+class Modele(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nom = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    prix = db.Column(db.Float, nullable=False)
+    image_url = db.Column(db.String(200), nullable=False)
+    couturier_id = db.Column(db.Integer, db.ForeignKey('couturier.id'), nullable=True)
+    is_active=db.Column(db.Boolean, default=True)
+    couturier = db.relationship("Couturier", backref="modeles")
+
+
+class CommandeItem(db.Model):
+    __tablename__ = "commande_item"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    commande_id = db.Column(
+        db.Integer,
+        db.ForeignKey("commande.id"),
+        nullable=False
+    )
+
+    modele_id = db.Column(
+        db.Integer,
+        db.ForeignKey("modele.id",ondelete='CASCADE'),
+        nullable=False
+    )
+
+    prix = db.Column(db.Float, nullable=False)
+    quantite = db.Column(db.Integer, default=1)
+
+    # relations
+    commande = db.relationship("Commande", backref="items")
+    modele = db.relationship("Modele")

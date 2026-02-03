@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block bootstrap %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/commande.css')}}">
+{% endblock %}
+{% block content %}
+
+<h2 class="orders-title">Mes commandes</h2>
+
+{% if commandes %}
+<div class="orders-container">
+    {% for cmd in commandes %}
+    <div class="order-card">
+
+        <!-- IMAGE DU MODELE -->
+        <div class="order-image">
+            {% if cmd.items and cmd.items[0].modele and cmd.items[0].modele.image_url %}
+                <img src="{{ url_for('static', filename='images/' ~ cmd.items[0].modele.image_url) }}" 
+                     alt="{{ cmd.items[0].modele.nom }}" 
+                     class="order-img">
+            {% else %}
+                <img src="{{ url_for('static', filename='img/no-image.png') }}" 
+                     alt="Aucune image" 
+                     class="order-img">
+            {% endif %}
+           
+        </div>
+
+        <!-- INFOS -->
+        <div class="order-info">
+            <h3 class="order-name">
+                {{ cmd.items[0].modele.nom if cmd.items else "Commande" }} (#{{ cmd.id }})
+            </h3>
+            <div class="order-details">
+                <div class="detail-row">
+
+        <span class="detail-label">Statut :</span>
+        {% if cmd.couturier_id %}
+            <span class="order-status status-{{ cmd.status|lower|replace(' ', '-') }}">
+                {{ cmd.status }}
+            </span>
+        {% else %}
+            <span class="order-status no-couturier">
+                {{ cmd.status }}
+            </span>
+        {% endif %}
+    </div>
+     
+            <div class="detail-row">
+                    <span class="detail-label">Couturier :</span>
+                  <span class="order-couturier">
+        {% if cmd.couturier %}
+            {{ cmd.couturier.user.nom }}
+        {% else %}
+            <em>Non assigné</em>
+        {% endif %}
+            </span>
+            </div>
+
+
+                <div class="detail-row">
+                    <span class="detail-label">Prix :</span>
+                    <span class="order-price">{{ cmd.total_price }} FCFA</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Date :</span>
+                    <span class="order-date">{{ cmd.created_at.strftime('%d/%m/%Y') }}</span>
+                </div>
+                <div class="detail-row">
+            <span class="detail-label">Tel Couturier :</span>
+            <span>
+                 {% if cmd.couturier %}
+                    {{ cmd.couturier.user.phone }}
+                {% else %}
+                    <em>Non assigné</em>
+                {% endif %}
+            </span>
+        </div>
+
+                 </div>
+        {% if cmd.status == "en_attente" %}
+<form action="{{ url_for('client.delete_order', commande_id=cmd.id) }}"
+      method="POST"
+      onsubmit="return confirm('Voulez-vous vraiment supprimer cette commande ?');">
+
+    <button class="btn-delete">
+        <ion-icon name="trash-outline"></ion-icon>
+        Supprimer
+    </button>
+</form>
+{% endif %}
+            </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="orders-summary">
+    <div class="summary-card">
+        <h3 class="summary-title">Résumé des commandes</h3>
+        <div class="summary-content">
+            <div class="summary-item">
+                <span class="summary-label">Total des commandes :</span>
+                <span class="summary-value">{{ commandes|length }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Montant total :</span>
+                <span class="summary-value">{{ commandes|sum(attribute='total_price') }} FCFA</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Dernière commande :</span>
+                <span class="summary-value">{{ commandes[0].created_at.strftime('%d/%m/%Y') if commandes else 'Aucune' }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<div class="no-orders">
+    <div class="no-orders-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+    </div>
+    <p class="no-orders-text">Aucune commande pour le moment.</p>
+    <a href="{{ url_for('client.client_home') }}" class="btn-shop-now">
+        <ion-icon name="storefront-outline"></ion-icon> Découvrir nos modèles
+    </a>
+</div>
+{% endif %}
+{% endblock %}
